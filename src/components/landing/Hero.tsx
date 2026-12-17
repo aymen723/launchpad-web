@@ -10,40 +10,57 @@ import {
   ShieldAlert,
   TrendingUp,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 type DemoTab = "chatbot" | "courier" | "growth";
-
-const demoTabs: { id: DemoTab; label: string; meta: string }[] = [
-  { id: "chatbot", label: "AI Chatbot", meta: "IG / WA · 24/7" },
-  { id: "courier", label: "Order & Courier", meta: "COD + API" },
-  { id: "growth", label: "Growth Engine", meta: "Ads -> Sales" },
-];
 
 const weeklyOrders = [32, 38, 35, 48, 54, 51, 66, 72, 69, 84, 91, 100];
 
 export default function Hero() {
   const [activeTab, setActiveTab] = useState<DemoTab>("chatbot");
+  const { t } = useTranslation();
+
+  const metrics = t("hero.metrics", { returnObjects: true }) as {
+    value: string;
+    label: string;
+  }[];
+
+  const demoTabs: { id: DemoTab; label: string; meta: string }[] = [
+    {
+      id: "chatbot",
+      label: t("hero.tabs.chatbot.label"),
+      meta: t("hero.tabs.chatbot.meta"),
+    },
+    {
+      id: "courier",
+      label: t("hero.tabs.courier.label"),
+      meta: t("hero.tabs.courier.meta"),
+    },
+    {
+      id: "growth",
+      label: t("hero.tabs.growth.label"),
+      meta: t("hero.tabs.growth.meta"),
+    },
+  ];
 
   return (
     <section className="py-20 md:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-10">
-        {/* Left: Asymmetric Editorial Headline & CTAs */}
+        {/* Start: Asymmetric Editorial Headline & CTAs */}
         <div className="lg:col-span-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1">
             <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
             <span className="font-mono text-xs uppercase tracking-wider text-neutral-500">
-              Marketing, Production &amp; Automation Studio
+              {t("hero.badge")}
             </span>
           </div>
 
-          <h1 className="mt-6 text-5xl font-medium leading-[1.05] tracking-[-0.04em] text-[#0A0A0A] md:text-7xl">
-            We bring the customers. Our software handles the sale.
+          <h1 className="mt-6 text-5xl font-medium leading-[1.08] tracking-[-0.04em] text-[#0A0A0A] md:text-7xl">
+            {t("hero.headline")}
           </h1>
 
           <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-neutral-600 md:text-lg">
-            Insight Pro unites performance marketing and audiovisual production
-            with custom software—24/7 AI chat, automated COD confirmation,
-            courier API dispatch, and live sales telemetry.
+            {t("hero.subheading")}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -51,48 +68,34 @@ export default function Hero() {
               href="#contact"
               className="inline-flex items-center gap-2 rounded-md bg-[#0F172A] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
             >
-              Book a Discovery Call
+              {t("hero.primaryCta")}
               <ArrowUpRight size={16} strokeWidth={1.5} />
             </a>
             <a
               href="#work"
               className="inline-flex items-center gap-2 rounded-md border border-neutral-200 bg-white px-5 py-3 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-neutral-300 hover:bg-neutral-50"
             >
-              View Work
-              <ArrowRight size={16} strokeWidth={1.5} />
+              {t("hero.secondaryCta")}
+              <ArrowRight size={16} strokeWidth={1.5} className="rtl:rotate-180" />
             </a>
           </div>
 
           {/* Operational Proof Strip */}
           <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-neutral-200 pt-6">
-            <div>
-              <dt className="font-mono text-2xl font-medium tracking-tight text-[#0A0A0A]">
-                &lt; 5s
-              </dt>
-              <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
-                24/7 DM response
-              </dd>
-            </div>
-            <div>
-              <dt className="font-mono text-2xl font-medium tracking-tight text-[#0A0A0A]">
-                91%
-              </dt>
-              <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
-                COD confirmation
-              </dd>
-            </div>
-            <div>
-              <dt className="font-mono text-2xl font-medium tracking-tight text-[#0A0A0A]">
-                58
-              </dt>
-              <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
-                Wilayas synced
-              </dd>
-            </div>
+            {metrics.map((metric) => (
+              <div key={metric.label}>
+                <dt className="font-mono text-2xl font-medium tracking-tight text-[#0A0A0A]">
+                  {metric.value}
+                </dt>
+                <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
+                  {metric.label}
+                </dd>
+              </div>
+            ))}
           </dl>
         </div>
 
-        {/* Right: Interactive Full-Funnel Product Showcase Frame */}
+        {/* End: Interactive Full-Funnel Product Showcase Frame */}
         <div className="lg:col-span-6">
           <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white">
             {/* Frame Header */}
@@ -101,13 +104,13 @@ export default function Hero() {
                 <span className="h-2 w-2 rounded-full bg-neutral-300" />
                 <span className="h-2 w-2 rounded-full bg-neutral-300" />
                 <span className="h-2 w-2 rounded-full bg-neutral-300" />
-                <span className="ml-2 font-mono text-xs text-neutral-500">
-                  insight-pro / pipeline-demo
+                <span className="ms-2 font-mono text-xs text-neutral-500">
+                  {t("hero.frameHeader")}
                 </span>
               </div>
               <div className="flex items-center gap-1.5 font-mono text-xs text-neutral-500">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
-                e-commerce flow
+                {t("hero.frameStatus")}
               </div>
             </div>
 
@@ -126,7 +129,7 @@ export default function Hero() {
                     type="button"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`relative flex flex-col items-start gap-0.5 border-r border-neutral-200 px-4 py-3 text-left transition-colors last:border-r-0 ${
+                    className={`relative flex flex-col items-start gap-0.5 border-e border-neutral-200 px-4 py-3 text-start transition-colors last:border-e-0 ${
                       isActive
                         ? "bg-[#FAFAFA] text-[#0A0A0A]"
                         : "text-neutral-500 hover:bg-neutral-50 hover:text-[#0A0A0A]"
@@ -160,6 +163,8 @@ export default function Hero() {
 }
 
 function ChatbotMockup() {
+  const { t } = useTranslation();
+
   return (
     <div className="flex h-full flex-col justify-between space-y-4">
       <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
@@ -169,38 +174,41 @@ function ChatbotMockup() {
             strokeWidth={1.5}
             className="text-neutral-500"
           />
-          Instagram &amp; WhatsApp Intake
+          {t("hero.chatbot.title")}
         </div>
         <span className="rounded border border-neutral-200 bg-[#FAFAFA] px-2 py-0.5 font-mono text-[11px] text-[#2563EB]">
-          3.8s avg reply
+          {t("hero.chatbot.replyBadge")}
         </span>
       </div>
 
       {/* Realistic Conversation Thread */}
       <div className="space-y-3">
         <div className="max-w-[85%] rounded-lg border border-neutral-200 bg-[#FAFAFA] px-3.5 py-2.5 text-xs leading-relaxed text-[#0A0A0A]">
-          <div className="mb-1 flex items-center justify-between font-mono text-[10px] text-neutral-500">
-            <span>PROSPECT · FROM SPONSORED REEL</span>
+          <div className="mb-1 flex items-center justify-between gap-2 font-mono text-[10px] text-neutral-500">
+            <span>{t("hero.chatbot.prospectMeta")}</span>
             <span>23:14</span>
           </div>
-          Salam, chhal prix de la veste beige ? Kayen taille M w livraison
-          Oran ?
+          {t("hero.chatbot.prospectMsg")}
         </div>
 
-        <div className="ml-auto max-w-[88%] rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#0A0A0A]">
-          <div className="mb-1 flex items-center justify-between font-mono text-[10px] text-[#2563EB]">
-            <span>INSIGHT AI · DARIJA / FR</span>
+        <div className="ms-auto max-w-[88%] rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#0A0A0A]">
+          <div className="mb-1 flex items-center justify-between gap-2 font-mono text-[10px] text-[#2563EB]">
+            <span>{t("hero.chatbot.aiMeta")}</span>
             <span>23:14 · 3.6s</span>
           </div>
-          Wa alaykum salam. La veste beige est à{" "}
-          <span className="font-mono font-medium">6 800 DA</span>, taille M
-          disponible. Livraison Oran :{" "}
-          <span className="font-mono font-medium">400 DA</span> (24–48h,
-          paiement à la livraison). Envoyez votre nom + numéro pour confirmer.
+          {t("hero.chatbot.aiMsgBeforePrice")}
+          <span className="font-mono font-medium">
+            {t("hero.chatbot.aiPrice")}
+          </span>
+          {t("hero.chatbot.aiMsgMid")}
+          <span className="font-mono font-medium">
+            {t("hero.chatbot.aiDelivery")}
+          </span>
+          {t("hero.chatbot.aiMsgAfter")}
         </div>
 
         <div className="max-w-[80%] rounded-lg border border-neutral-200 bg-[#FAFAFA] px-3.5 py-2.5 text-xs text-[#0A0A0A]">
-          Amina B. — 0554 18 XX XX — Oran centre, taille M.
+          {t("hero.chatbot.customerReply")}
         </div>
 
         {/* Structured Event Trigger */}
@@ -211,23 +219,38 @@ function ChatbotMockup() {
               strokeWidth={1.5}
               className="text-[#2563EB]"
             />
-            Order #IP-1284 created
+            {t("hero.chatbot.orderCreated")}
           </span>
           <span className="text-neutral-500">
-            WhatsApp COD check queued -&gt; Yalidine API
+            {t("hero.chatbot.orderNext")}
           </span>
         </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-neutral-200 pt-3 font-mono text-[11px] text-neutral-500">
-        <span>Channels: Instagram · Messenger · WhatsApp</span>
-        <span>Darija · French · Arabic</span>
+        <span>{t("hero.chatbot.footerLeft")}</span>
+        <span>{t("hero.chatbot.footerRight")}</span>
       </div>
     </div>
   );
 }
 
 function CourierMockup() {
+  const { t } = useTranslation();
+
+  const kpis = t("hero.courier.kpis", { returnObjects: true }) as {
+    label: string;
+    value: string;
+  }[];
+  const rows = t("hero.courier.rows", { returnObjects: true }) as {
+    id: string;
+    city: string;
+    carrier: string;
+    status: string;
+    highlight: boolean;
+    flagged: boolean;
+  }[];
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-3">
@@ -237,7 +260,7 @@ function CourierMockup() {
             strokeWidth={1.5}
             className="text-neutral-500"
           />
-          COD Confirmation &amp; Dispatch API
+          {t("hero.courier.title")}
         </div>
         <span className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-600">
           <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
@@ -247,11 +270,7 @@ function CourierMockup() {
 
       {/* KPI Strip */}
       <div className="grid grid-cols-3 gap-3">
-        {[
-          { label: "Orders Today", value: "42" },
-          { label: "Confirmed", value: "91%" },
-          { label: "Return Rate", value: "6.1%" },
-        ].map((item) => (
+        {kpis.map((item) => (
           <div
             key={item.label}
             className="rounded-md border border-neutral-200 bg-[#FAFAFA] p-3"
@@ -269,46 +288,15 @@ function CourierMockup() {
       {/* Live Parcel Sync Table */}
       <div className="overflow-hidden rounded-md border border-neutral-200">
         <div className="grid grid-cols-12 border-b border-neutral-200 bg-[#FAFAFA] px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-          <span className="col-span-3">Order</span>
-          <span className="col-span-3">Wilaya</span>
-          <span className="col-span-3">Carrier</span>
-          <span className="col-span-3 text-right">Status</span>
+          <span className="col-span-3">{t("hero.courier.cols.order")}</span>
+          <span className="col-span-3">{t("hero.courier.cols.wilaya")}</span>
+          <span className="col-span-3">{t("hero.courier.cols.carrier")}</span>
+          <span className="col-span-3 text-end">
+            {t("hero.courier.cols.status")}
+          </span>
         </div>
         <div className="divide-y divide-neutral-200 text-xs">
-          {[
-            {
-              id: "#IP-1284",
-              city: "Oran",
-              carrier: "Yalidine",
-              status: "Parcel created",
-              highlight: true,
-              flagged: false,
-            },
-            {
-              id: "#IP-1283",
-              city: "Alger",
-              carrier: "ZR Express",
-              status: "Confirmed WA",
-              highlight: true,
-              flagged: false,
-            },
-            {
-              id: "#IP-1282",
-              city: "Sétif",
-              carrier: "Yalidine",
-              status: "Auto-retry 2h",
-              highlight: false,
-              flagged: false,
-            },
-            {
-              id: "#IP-1281",
-              city: "Blida",
-              carrier: "Blocked",
-              status: "Risk # filter",
-              highlight: false,
-              flagged: true,
-            },
-          ].map((row) => (
+          {rows.map((row) => (
             <div
               key={row.id}
               className="grid grid-cols-12 items-center bg-white px-3 py-2.5 font-mono text-[11px]"
@@ -336,14 +324,27 @@ function CourierMockup() {
       </div>
 
       <div className="flex items-center justify-between pt-1 font-mono text-[11px] text-neutral-500">
-        <span>Zero manual carrier data entry</span>
-        <span>Auto-blacklist active</span>
+        <span>{t("hero.courier.footerLeft")}</span>
+        <span>{t("hero.courier.footerRight")}</span>
       </div>
     </div>
   );
 }
 
 function GrowthMockup() {
+  const { t } = useTranslation();
+
+  const kpis = t("hero.growth.kpis", { returnObjects: true }) as {
+    label: string;
+    value: string;
+    delta: string;
+  }[];
+  const channels = t("hero.growth.channels", { returnObjects: true }) as {
+    source: string;
+    share: string;
+    cpa: string;
+  }[];
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
@@ -353,19 +354,15 @@ function GrowthMockup() {
             strokeWidth={1.5}
             className="text-neutral-500"
           />
-          Ad Spend to Confirmed Sales
+          {t("hero.growth.title")}
         </div>
         <span className="font-mono text-xs text-neutral-500">
-          12-week cohort
+          {t("hero.growth.cohort")}
         </span>
       </div>
 
       <div className="grid grid-cols-3 gap-3">
-        {[
-          { label: "Confirmed Sales", value: "318", delta: "+140%" },
-          { label: "Cost / Sale", value: "420 DA", delta: "-38%" },
-          { label: "Delivery Rate", value: "93.9%", delta: "+22pt" },
-        ].map((stat) => (
+        {kpis.map((stat) => (
           <div
             key={stat.label}
             className="rounded-md border border-neutral-200 bg-[#FAFAFA] p-3"
@@ -387,7 +384,7 @@ function GrowthMockup() {
 
       {/* Confirmed Orders Velocity Chart */}
       <div className="rounded-md border border-neutral-200 bg-white p-4">
-        <div className="flex h-24 items-end gap-1.5" aria-hidden="true">
+        <div className="flex h-24 items-end gap-1.5" dir="ltr" aria-hidden="true">
           {weeklyOrders.map((height, idx) => (
             <div
               key={idx}
@@ -402,7 +399,10 @@ function GrowthMockup() {
             />
           ))}
         </div>
-        <div className="mt-2 flex justify-between font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+        <div
+          dir="ltr"
+          className="mt-2 flex justify-between font-mono text-[10px] uppercase tracking-wider text-neutral-400"
+        >
           <span>W01</span>
           <span>W04</span>
           <span>W08</span>
@@ -412,11 +412,7 @@ function GrowthMockup() {
 
       {/* Attribution Breakdown */}
       <div className="divide-y divide-neutral-200 rounded-md border border-neutral-200 text-xs">
-        {[
-          { source: "Sponsored Reels (In-House Shoot)", share: "52%", cpa: "390 DA" },
-          { source: "Meta Conversion Campaigns", share: "34%", cpa: "460 DA" },
-          { source: "WhatsApp CRM Retargeting", share: "14%", cpa: "120 DA" },
-        ].map((item) => (
+        {channels.map((item) => (
           <div
             key={item.source}
             className="flex items-center justify-between gap-2 px-3 py-2"

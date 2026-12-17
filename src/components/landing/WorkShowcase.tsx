@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowUpRight,
   CalendarCheck,
@@ -5,8 +7,53 @@ import {
   Layers,
   ShieldCheck,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function WorkShowcase() {
+  const { t } = useTranslation();
+
+  const c1Metrics = t("work.case1.metrics", { returnObjects: true }) as {
+    value: string;
+    label: string;
+  }[];
+  const c1Tags = t("work.case1.tags", { returnObjects: true }) as string[];
+  const c1Rows = t("work.case1.rows", { returnObjects: true }) as {
+    id: string;
+    customer: string;
+    amount: string;
+    state: string;
+    active: boolean;
+  }[];
+
+  const c2Metrics = t("work.case2.metrics", { returnObjects: true }) as {
+    value: string;
+    label: string;
+  }[];
+  const c2Tags = t("work.case2.tags", { returnObjects: true }) as string[];
+  const c2Kpis = t("work.case2.kpis", { returnObjects: true }) as {
+    label: string;
+    value: string;
+    delta: string;
+  }[];
+  const c2Rows = t("work.case2.rows", { returnObjects: true }) as {
+    time: string;
+    slot: string;
+    auto: string;
+    confirmed: boolean;
+  }[];
+
+  const c3Metrics = t("work.case3.metrics", { returnObjects: true }) as {
+    value: string;
+    label: string;
+  }[];
+  const c3Tags = t("work.case3.tags", { returnObjects: true }) as string[];
+  const c3Rows = t("work.case3.rows", { returnObjects: true }) as {
+    org: string;
+    stock: string;
+    vol: string;
+    state: string;
+  }[];
+
   return (
     <section
       id="work"
@@ -17,64 +64,49 @@ export default function WorkShowcase() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <div className="font-mono text-xs uppercase tracking-wider text-neutral-500">
-              02 / Selected Work
+              {t("work.index")}
             </div>
-            <h2 className="mt-4 text-3xl font-medium leading-[1.1] tracking-[-0.03em] text-[#0A0A0A] md:text-5xl">
-              Built for high-velocity retail, clinics, and B2B operations.
+            <h2 className="mt-4 text-3xl font-medium leading-[1.12] tracking-[-0.03em] text-[#0A0A0A] md:text-5xl">
+              {t("work.heading")}
             </h2>
           </div>
           <p className="max-w-[44ch] text-sm leading-relaxed text-neutral-600">
-            Reference architectures deployed across our core verticals—combining
-            acquisition creative with automated order, booking, and ERP systems.
+            {t("work.subheading")}
           </p>
         </div>
 
         {/* Alternating Editorial Rows */}
         <div className="mt-16 divide-y divide-neutral-200 border-t border-neutral-200">
-          {/* Row 01: E-Commerce & Fashion (Text Left, Mockup Right) */}
+          {/* Row 01: E-Commerce & Fashion */}
           <article className="grid items-center gap-10 py-16 lg:grid-cols-12 lg:gap-14 lg:py-20">
             <div className="lg:col-span-5">
               <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-wider text-neutral-500">
-                <span>Blueprint 01</span>
+                <span>{t("work.case1.kicker")}</span>
                 <span>·</span>
-                <span>E-Commerce &amp; Fashion</span>
+                <span>{t("work.case1.sector")}</span>
               </div>
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.02em] text-[#0A0A0A] sm:text-3xl">
-                Lina Atelier — Ad-to-Courier Pipeline
+                {t("work.case1.title")}
               </h3>
               <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-neutral-600 sm:text-base">
-                Paired monthly fashion shoots and sponsored Reels with a 24/7
-                Darija/French AI chatbot, automated WhatsApp COD confirmation,
-                and direct Yalidine API parcel creation. Eliminated missed night
-                DMs and cut costly return rates.
+                {t("work.case1.desc")}
               </p>
 
               <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-neutral-200 pt-6">
-                <div>
-                  <dt className="font-mono text-2xl font-medium text-[#0A0A0A]">
-                    +140%
-                  </dt>
-                  <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
-                    Confirmed orders
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-2xl font-medium text-[#0A0A0A]">
-                    6.1%
-                  </dt>
-                  <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
-                    COD return rate
-                  </dd>
-                </div>
+                {c1Metrics.map((m) => (
+                  <div key={m.label}>
+                    <dt className="font-mono text-2xl font-medium text-[#0A0A0A]">
+                      {m.value}
+                    </dt>
+                    <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
+                      {m.label}
+                    </dd>
+                  </div>
+                ))}
               </dl>
 
               <div className="mt-6 flex flex-wrap gap-2">
-                {[
-                  "Reels Production",
-                  "AI Chatbot",
-                  "WhatsApp COD",
-                  "Yalidine API",
-                ].map((tag) => (
+                {c1Tags.map((tag) => (
                   <span
                     key={tag}
                     className="rounded border border-neutral-200 bg-white px-2.5 py-1 font-mono text-xs text-neutral-600"
@@ -91,44 +123,15 @@ export default function WorkShowcase() {
                   <span>lina-atelier / order-pipeline</span>
                   <span className="inline-flex items-center gap-1.5 text-[#0A0A0A]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
-                    Auto-sync active
+                    {t("work.case1.frameStatus")}
                   </span>
                 </div>
                 <div className="grid gap-5 p-5 sm:grid-cols-[1.25fr_0.75fr] sm:p-6">
                   <div className="space-y-2.5">
                     <div className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-                      Automated COD Queue
+                      {t("work.case1.queueTitle")}
                     </div>
-                    {[
-                      {
-                        id: "#1284",
-                        customer: "Amina B. · Oran",
-                        amount: "6 800 DA",
-                        state: "Yalidine synced",
-                        active: true,
-                      },
-                      {
-                        id: "#1283",
-                        customer: "Yacine K. · Alger",
-                        amount: "7 200 DA",
-                        state: "Confirmed WA",
-                        active: true,
-                      },
-                      {
-                        id: "#1282",
-                        customer: "Sara M. · Sétif",
-                        amount: "4 500 DA",
-                        state: "Follow-up sent",
-                        active: false,
-                      },
-                      {
-                        id: "#1281",
-                        customer: "Karim T. · Blida",
-                        amount: "5 600 DA",
-                        state: "Delivered",
-                        active: false,
-                      },
-                    ].map((order) => (
+                    {c1Rows.map((order) => (
                       <div
                         key={order.id}
                         className="flex items-center justify-between rounded-md border border-neutral-200 bg-[#FAFAFA] px-3 py-2.5"
@@ -161,18 +164,20 @@ export default function WorkShowcase() {
                   <div className="flex flex-col justify-between rounded-lg border border-neutral-200 bg-[#FAFAFA] p-4">
                     <div>
                       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-                        <span>WhatsApp Bot</span>
+                        <span>{t("work.case1.botLabel")}</span>
                         <span>24/7</span>
                       </div>
                       <div className="mt-3 rounded-md border border-neutral-200 bg-white p-3">
                         <div className="text-xs font-medium text-[#0A0A0A]">
-                          Order #1284 Verified
+                          {t("work.case1.verifiedTitle")}
                         </div>
                         <div className="mt-1 font-mono text-[11px] text-neutral-500">
-                          Reply: &quot;1 - Confirm&quot;
+                          {t("work.case1.verifiedReply")}
                         </div>
                         <div className="mt-3 flex items-center justify-between border-t border-neutral-200 pt-2.5 font-mono text-[11px]">
-                          <span className="text-neutral-500">Parcel</span>
+                          <span className="text-neutral-500">
+                            {t("work.case1.parcelLabel")}
+                          </span>
                           <span className="inline-flex items-center gap-1 text-[#2563EB]">
                             <CheckCircle2 size={14} strokeWidth={1.5} />
                             YAL-9482
@@ -182,7 +187,7 @@ export default function WorkShowcase() {
                     </div>
                     <div className="mt-4 border-t border-neutral-200 pt-3">
                       <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-                        Confirmation Rate
+                        {t("work.case1.rateLabel")}
                       </div>
                       <div className="mt-1 font-mono text-xl font-medium text-[#0A0A0A]">
                         91.4%
@@ -194,7 +199,7 @@ export default function WorkShowcase() {
             </div>
           </article>
 
-          {/* Row 02: Beauty & Aesthetics (Mockup Left, Text Right) */}
+          {/* Row 02: Beauty & Aesthetics */}
           <article className="grid items-center gap-10 py-16 lg:grid-cols-12 lg:gap-14 lg:py-20">
             <div className="order-2 lg:order-1 lg:col-span-7">
               <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white">
@@ -203,15 +208,11 @@ export default function WorkShowcase() {
                     <CalendarCheck size={14} strokeWidth={1.5} />
                     noor-clinic / booking-engine
                   </span>
-                  <span>WhatsApp reminders active</span>
+                  <span>{t("work.case2.frameStatus")}</span>
                 </div>
                 <div className="p-5 sm:p-6">
                   <div className="grid grid-cols-3 gap-3">
-                    {[
-                      { label: "No-Show Rate", value: "4.2%", delta: "-64%" },
-                      { label: "Auto-Booked", value: "84%", delta: "+3.1x" },
-                      { label: "Retention", value: "68%", delta: "+29pt" },
-                    ].map((kpi) => (
+                    {c2Kpis.map((kpi) => (
                       <div
                         key={kpi.label}
                         className="rounded-md border border-neutral-200 bg-[#FAFAFA] p-3"
@@ -232,39 +233,18 @@ export default function WorkShowcase() {
                   {/* Schedule & Automated Reminder Log */}
                   <div className="mt-5 overflow-hidden rounded-md border border-neutral-200">
                     <div className="grid grid-cols-12 border-b border-neutral-200 bg-[#FAFAFA] px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-                      <span className="col-span-2">Time</span>
-                      <span className="col-span-5">Appointment</span>
-                      <span className="col-span-5 text-right">
-                        WhatsApp Automation
+                      <span className="col-span-2">
+                        {t("work.case2.cols.time")}
+                      </span>
+                      <span className="col-span-5">
+                        {t("work.case2.cols.slot")}
+                      </span>
+                      <span className="col-span-5 text-end">
+                        {t("work.case2.cols.auto")}
                       </span>
                     </div>
                     <div className="divide-y divide-neutral-200 text-xs">
-                      {[
-                        {
-                          time: "10:00",
-                          slot: "Consultation — Meriem S.",
-                          auto: "Confirmed 24h prior",
-                          confirmed: true,
-                        },
-                        {
-                          time: "11:30",
-                          slot: "Laser Session — Ines R.",
-                          auto: "Confirmed 2h prior",
-                          confirmed: true,
-                        },
-                        {
-                          time: "14:00",
-                          slot: "Follow-up — Nadia H.",
-                          auto: "Rescheduled via bot",
-                          confirmed: false,
-                        },
-                        {
-                          time: "15:30",
-                          slot: "Skin Care — Lina D.",
-                          auto: "Loyalty promo sent",
-                          confirmed: true,
-                        },
-                      ].map((row) => (
+                      {c2Rows.map((row) => (
                         <div
                           key={row.time}
                           className="grid grid-cols-12 items-center bg-white px-3 py-2.5"
@@ -276,7 +256,7 @@ export default function WorkShowcase() {
                             {row.slot}
                           </span>
                           <span
-                            className={`col-span-5 text-right font-mono text-[11px] ${
+                            className={`col-span-5 text-end font-mono text-[11px] ${
                               row.confirmed
                                 ? "text-[#2563EB]"
                                 : "text-neutral-500"
@@ -294,46 +274,32 @@ export default function WorkShowcase() {
 
             <div className="order-1 lg:order-2 lg:col-span-5">
               <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-wider text-neutral-500">
-                <span>Blueprint 02</span>
+                <span>{t("work.case2.kicker")}</span>
                 <span>·</span>
-                <span>Beauty &amp; Aesthetics</span>
+                <span>{t("work.case2.sector")}</span>
               </div>
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.02em] text-[#0A0A0A] sm:text-3xl">
-                Noor Clinic — Automated Booking &amp; Reminders
+                {t("work.case2.title")}
               </h3>
               <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-neutral-600 sm:text-base">
-                Replaced phone-only scheduling with a self-serve booking flow
-                linked to sponsored Instagram campaigns and automated 24h/2h
-                WhatsApp reminders. Kept the calendar full while freeing front
-                desk staff.
+                {t("work.case2.desc")}
               </p>
 
               <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-neutral-200 pt-6">
-                <div>
-                  <dt className="font-mono text-2xl font-medium text-[#0A0A0A]">
-                    -64%
-                  </dt>
-                  <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
-                    Missed appointments
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-2xl font-medium text-[#0A0A0A]">
-                    3 weeks
-                  </dt>
-                  <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
-                    Design to launch
-                  </dd>
-                </div>
+                {c2Metrics.map((m) => (
+                  <div key={m.label}>
+                    <dt className="font-mono text-2xl font-medium text-[#0A0A0A]">
+                      {m.value}
+                    </dt>
+                    <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
+                      {m.label}
+                    </dd>
+                  </div>
+                ))}
               </dl>
 
               <div className="mt-6 flex flex-wrap gap-2">
-                {[
-                  "Booking Web App",
-                  "WhatsApp API",
-                  "Brand Identity",
-                  "Meta Ads",
-                ].map((tag) => (
+                {c2Tags.map((tag) => (
                   <span
                     key={tag}
                     className="rounded border border-neutral-200 bg-white px-2.5 py-1 font-mono text-xs text-neutral-600"
@@ -345,54 +311,43 @@ export default function WorkShowcase() {
             </div>
           </article>
 
-          {/* Row 03: Custom B2B Software (Text Left, Mockup Right) */}
+          {/* Row 03: Custom B2B Software */}
           <article className="grid items-center gap-10 py-16 lg:grid-cols-12 lg:gap-14 lg:py-20">
             <div className="lg:col-span-5">
               <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-wider text-neutral-500">
-                <span>Blueprint 03</span>
+                <span>{t("work.case3.kicker")}</span>
                 <span>·</span>
-                <span>Custom Software &amp; CRM</span>
+                <span>{t("work.case3.sector")}</span>
               </div>
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.02em] text-[#0A0A0A] sm:text-3xl">
-                Atlas Distribution — Stock, CRM &amp; Billing Core
+                {t("work.case3.title")}
               </h3>
               <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-neutral-600 sm:text-base">
-                Engineered a custom multi-role web application consolidating
-                inventory, B2B invoicing, and sales representative CRM into one
-                PostgreSQL-backed workspace—giving leadership real-time margin
-                visibility.
+                {t("work.case3.desc")}
               </p>
 
               <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-neutral-200 pt-6">
-                <div>
-                  <dt className="font-mono text-2xl font-medium text-[#0A0A0A]">
-                    4 weeks
-                  </dt>
-                  <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
-                    MVP launch
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-2xl font-medium text-[#0A0A0A]">
-                    99.98%
-                  </dt>
-                  <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
-                    System uptime
-                  </dd>
-                </div>
+                {c3Metrics.map((m) => (
+                  <div key={m.label}>
+                    <dt className="font-mono text-2xl font-medium text-[#0A0A0A]">
+                      {m.value}
+                    </dt>
+                    <dd className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-500">
+                      {m.label}
+                    </dd>
+                  </div>
+                ))}
               </dl>
 
               <div className="mt-6 flex flex-wrap gap-2">
-                {["Next.js", "PostgreSQL", "Custom CRM", "Role Permissions"].map(
-                  (tag) => (
-                    <span
-                      key={tag}
-                      className="rounded border border-neutral-200 bg-white px-2.5 py-1 font-mono text-xs text-neutral-600"
-                    >
-                      {tag}
-                    </span>
-                  )
-                )}
+                {c3Tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded border border-neutral-200 bg-white px-2.5 py-1 font-mono text-xs text-neutral-600"
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
 
@@ -409,44 +364,27 @@ export default function WorkShowcase() {
                       strokeWidth={1.5}
                       className="text-[#2563EB]"
                     />
-                    Live PostgreSQL sync
+                    {t("work.case3.frameStatus")}
                   </span>
                 </div>
                 <div className="p-5 sm:p-6">
                   <div className="overflow-hidden rounded-md border border-neutral-200">
                     <div className="grid grid-cols-12 border-b border-neutral-200 bg-[#FAFAFA] px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-                      <span className="col-span-4">Account</span>
-                      <span className="col-span-3">Stock Sync</span>
-                      <span className="col-span-3 text-right">Monthly Vol.</span>
-                      <span className="col-span-2 text-right">Status</span>
+                      <span className="col-span-4">
+                        {t("work.case3.cols.account")}
+                      </span>
+                      <span className="col-span-3">
+                        {t("work.case3.cols.stock")}
+                      </span>
+                      <span className="col-span-3 text-end">
+                        {t("work.case3.cols.vol")}
+                      </span>
+                      <span className="col-span-2 text-end">
+                        {t("work.case3.cols.status")}
+                      </span>
                     </div>
                     <div className="divide-y divide-neutral-200 text-xs">
-                      {[
-                        {
-                          org: "Oran Retail Hub",
-                          stock: "482 SKUs",
-                          vol: "1.42M DA",
-                          state: "Synced",
-                        },
-                        {
-                          org: "Algiers Central",
-                          stock: "910 SKUs",
-                          vol: "2.85M DA",
-                          state: "Synced",
-                        },
-                        {
-                          org: "Constantine East",
-                          stock: "340 SKUs",
-                          vol: "980K DA",
-                          state: "Invoiced",
-                        },
-                        {
-                          org: "Sétif Wholesale",
-                          stock: "275 SKUs",
-                          vol: "740K DA",
-                          state: "Synced",
-                        },
-                      ].map((row) => (
+                      {c3Rows.map((row) => (
                         <div
                           key={row.org}
                           className="grid grid-cols-12 items-center bg-white px-3 py-3"
@@ -457,10 +395,10 @@ export default function WorkShowcase() {
                           <span className="col-span-3 font-mono text-neutral-500">
                             {row.stock}
                           </span>
-                          <span className="col-span-3 text-right font-mono text-[#0A0A0A]">
+                          <span className="col-span-3 text-end font-mono text-[#0A0A0A]">
                             {row.vol}
                           </span>
-                          <span className="col-span-2 text-right font-mono text-[#2563EB]">
+                          <span className="col-span-2 text-end font-mono text-[#2563EB]">
                             {row.state}
                           </span>
                         </div>
@@ -468,12 +406,12 @@ export default function WorkShowcase() {
                     </div>
                   </div>
                   <div className="mt-4 flex items-center justify-between font-mono text-[11px] text-neutral-500">
-                    <span>Zero spreadsheet reconciliation · Real-time stock</span>
+                    <span>{t("work.case3.footerNote")}</span>
                     <a
                       href="#contact"
                       className="inline-flex items-center gap-1 text-[#0A0A0A] hover:text-[#2563EB]"
                     >
-                      Request live demo
+                      {t("work.case3.footerCta")}
                       <ArrowUpRight size={14} strokeWidth={1.5} />
                     </a>
                   </div>

@@ -2,12 +2,18 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import {
+  SUPPORTED_LANGUAGES,
+  normalizeLanguage,
+  type SupportedLanguage,
+} from "@/i18n/config";
 
-const navLinks = [
-  { label: "Capabilities", href: "#capabilities" },
-  { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
-];
+const langLabels: Record<SupportedLanguage, string> = {
+  en: "EN",
+  fr: "FR",
+  ar: "AR",
+};
 
 export function BrandMark({ className = "h-6 w-6" }: { className?: string }) {
   return (
@@ -35,11 +41,23 @@ export function BrandMark({ className = "h-6 w-6" }: { className?: string }) {
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { t, i18n } = useTranslation();
+  const currentLang = normalizeLanguage(i18n.language);
+
+  const navLinks = [
+    { label: t("nav.capabilities"), href: "#capabilities" },
+    { label: t("nav.work"), href: "#work" },
+    { label: t("nav.process"), href: "#process" },
+  ];
+
+  function switchLanguage(lang: SupportedLanguage) {
+    void i18n.changeLanguage(lang);
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-neutral-200 bg-[#FAFAFA]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        {/* Left: Logo */}
+        {/* Start: Logo */}
         <div className="flex flex-1 items-center">
           <a
             href="#"
@@ -65,15 +83,39 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Right: Clean reserved space for future SaaS Sign In + Primary CTA */}
-        <div className="hidden flex-1 items-center justify-end gap-5 md:flex">
+        {/* End: Language Switcher + Future SaaS Sign In Slot + Primary CTA */}
+        <div className="hidden flex-1 items-center justify-end gap-4 md:flex">
+          <div
+            role="group"
+            aria-label="Language"
+            className="inline-flex items-center rounded-md border border-neutral-200 bg-white p-0.5 font-mono text-[11px]"
+          >
+            {SUPPORTED_LANGUAGES.map((lang) => {
+              const active = currentLang === lang;
+              return (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={() => switchLanguage(lang)}
+                  aria-pressed={active}
+                  className={`rounded px-2 py-1 transition-colors ${
+                    active
+                      ? "bg-[#FAFAFA] font-medium text-[#2563EB]"
+                      : "text-neutral-500 hover:text-[#0A0A0A]"
+                  }`}
+                >
+                  {langLabels[lang]}
+                </button>
+              );
+            })}
+          </div>
           {/* Future SaaS Sign In slot */}
           <span className="h-4 w-px bg-neutral-200" aria-hidden="true" />
           <a
             href="#contact"
             className="inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
           >
-            Start a Project
+            {t("nav.startProject")}
             <ArrowUpRight size={16} strokeWidth={1.5} />
           </a>
         </div>
@@ -83,7 +125,7 @@ export default function Navbar() {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
-          aria-label="Toggle navigation menu"
+          aria-label={t("nav.toggleMenu")}
           className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-neutral-200 bg-white text-[#0A0A0A] md:hidden"
         >
           {mobileOpen ? (
@@ -108,13 +150,33 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
-            <div className="mt-2 border-t border-neutral-200 pt-3">
+            <div className="flex items-center gap-2 border-t border-neutral-200 pt-3">
+              {SUPPORTED_LANGUAGES.map((lang) => {
+                const active = currentLang === lang;
+                return (
+                  <button
+                    key={lang}
+                    type="button"
+                    onClick={() => switchLanguage(lang)}
+                    aria-pressed={active}
+                    className={`rounded border px-3 py-1 font-mono text-xs transition-colors ${
+                      active
+                        ? "border-[#2563EB] bg-[#FAFAFA] font-medium text-[#2563EB]"
+                        : "border-neutral-200 text-neutral-600"
+                    }`}
+                  >
+                    {langLabels[lang]}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-1 border-t border-neutral-200 pt-3">
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-[#0F172A] px-4 py-2.5 text-sm font-medium text-white"
               >
-                Start a Project
+                {t("nav.startProject")}
                 <ArrowUpRight size={16} strokeWidth={1.5} />
               </a>
             </div>

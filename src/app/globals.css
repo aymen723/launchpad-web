@@ -22,3 +22,7 @@ body {
   background-color: #fafafa;
   color: #0a0a0a;
 }
+
+html[lang="ar"] body {
+  font-family: var(--font-arabic), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+}
